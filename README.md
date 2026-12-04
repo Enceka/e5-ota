@@ -1,4 +1,15 @@
-# LineageOS 20.0 OTA · 荣悦 e5
+# ROM For RongYue E5 · 荣悦 e5
+
+RECOMMEND TO FLASH THE PATCHED UBOOT FIRST
+
+```sh
+fastboot flash uboot_a uboot.img
+fastboot flash uboot_b uboot.img
+```
+
+Then use fastboot flash dtbo&boot&vendor_boot
+
+then reboot recovery, format DATA, sideload the package
 
 ## 简体中文
 
@@ -18,10 +29,14 @@ The script writes `update.json` directly and requires a build timestamp newer th
 
 Скрипт записывает `update.json` и требует более новую метку времени сборки, чем в существующем индексе. При ошибке исходный файл сохраняется. Сначала синхронизируйте индекс. Тег можно выбрать любой, например `LineageOS-20261202`, он должен совпадать с тегом релиза. Если метка времени не изменилась, пересоберите OTA. Параметр `--installed-timestamp "$(adb shell getprop ro.build.date.utc | tr -d '\r')"` также проверяет время сборки подключённого телефона.
 
+## How to Use
+
 ```sh
 python3 generate_update.py /path/to/lineage-20.0-YYYYMMDD-UNOFFICIAL-e5.zip \
   --tag e5-YYYYMMDD
 ```
+
+Use link like below to fetch update package
 
 ```text
 https://github.com/Enceka/e5-ota/releases/latest/download/update.json
